@@ -46,4 +46,16 @@ stateDiagram-v2
 
 ## HTTPメソッドとリソース名一覧
 
+`:number` は配列 `station2` の添字（0始まり）であり，データの `id`（1始まり）とは異なる．
+
+| 機能 | HTTPメソッド | リソース名 | 処理後に表示する内容 |
+|---|---|---|---|
+| 一覧表示 | GET | /keiyo2 | 駅の一覧 |
+| 新規登録フォーム | GET | /keiyo2/create | /public/keiyo2_new.html へリダイレクト |
+| 新規登録処理 | POST | /keiyo2 | 追加後の駅の一覧 |
+| 詳細表示 | GET | /keiyo2/:number | 1駅分の詳細 |
+| 編集フォーム | GET | /keiyo2/edit/:number | 今の値が入った編集フォーム |
+| 更新処理 | POST | /keiyo2/update/:number | 駅の一覧へリダイレクト |
+| 削除処理 | GET | /keiyo2/delete/:number | 駅の一覧へリダイレクト |
+
 ## リソース名ごとの機能の詳細
