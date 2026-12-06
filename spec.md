@@ -8,7 +8,6 @@
 データはプログラム内の変数（配列）に保存しているため，サーバを停止すると追加・編集・削除した内容は元に戻る．
 
 Node.js と Express を用いて作成しており，処理は app5.js，画面は views フォルダの keiyo2.ejs，keiyo2_detail.ejs，
-
 keiyo2_edit.ejs，新規登録フォームは public/keiyo2_new.html に記述している．
 
 ## データ構造
