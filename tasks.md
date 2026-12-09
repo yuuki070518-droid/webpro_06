@@ -13,7 +13,7 @@
   - [ ] HTTPメソッドとリソース名の決定
   - [ ] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
+  - [x] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
@@ -25,7 +25,7 @@
   - [ ] HTTPメソッドとリソース名の決定
   - [ ] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
+  - [x] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
@@ -37,7 +37,7 @@
   - [ ] HTTPメソッドとリソース名の決定
   - [ ] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
+  - [x] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
