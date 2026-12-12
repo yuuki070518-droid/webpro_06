@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>NBA選手一覧</title>
+</head>
+<body>
+  <h2>NBA選手一覧（<%= total %>人）</h2>
+  <p>
+    五十音：
+    <% for (const g of rows) { %>
+    <a href="#<%= g.id %>"><%= g.label %></a>
+    <% } %>
+  </p>
+  <p><a href="/nba/create">追加</a></p>
+
+  <% for (const g of rows) { %>
+  <h3 id="<%= g.id %>"><%= g.label %></h3>
+  <table border="1">
+    <tr><th>ID</th><th>選手名</th><th>所属チーム</th><th>ポジション</th></tr>
+    <% for (const p of g.players) { %>
+    <tr>
+      <td><%= p.data.id %></td>
+      <td><a href="/nba/<%= p.number %>"><%= p.data.name %></a></td>
+      <td><%= p.data.team %></td>
+      <td><%= p.data.position %></td>
+    </tr>
+    <% } %>
+  </table>
+  <p><a href="#">ページの先頭に戻る</a></p>
+  <% } %>
+
+  <p><a href="/nba/create">追加</a></p>
+</body>
+</html>

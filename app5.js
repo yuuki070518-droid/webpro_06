@@ -524,4 +524,54 @@ let nba = [
     awards: "NBA優勝（1985, 1987, 1988）\nファイナルMVP（1988）\nオールスター選出（7回）\nオールNBAチーム選出（2回）\n殿堂入り（2003）" },
 ];
 
+// ===== NBA選手システム（/nba） =====
+
+// 五十音の行（一覧の五十音ジャンプに使う）
+const gojuon = [
+  { id: "a", label: "ア行", chars: "アイウエオヴ" },
+  { id: "ka", label: "カ行", chars: "カキクケコガギグゲゴ" },
+  { id: "sa", label: "サ行", chars: "サシスセソザジズゼゾ" },
+  { id: "ta", label: "タ行", chars: "タチツテトダヂヅデド" },
+  { id: "na", label: "ナ行", chars: "ナニヌネノ" },
+  { id: "ha", label: "ハ行", chars: "ハヒフヘホバビブベボパピプペポ" },
+  { id: "ma", label: "マ行", chars: "マミムメモ" },
+  { id: "ya", label: "ヤ行", chars: "ヤユヨ" },
+  { id: "ra", label: "ラ行", chars: "ラリルレロ" },
+  { id: "wa", label: "ワ行", chars: "ワヲン" },
+];
+
+// 名前の1文字目から五十音の行を調べる（ひらがなはカタカナに直してから調べる）
+function rowOf(name) {
+  let c = name.charAt(0);
+  if (c >= "ぁ" && c <= "ゖ") {
+    c = String.fromCharCode(c.charCodeAt(0) + 0x60);
+  }
+  for (const g of gojuon) {
+    if (g.chars.includes(c)) {
+      return g.id;
+    }
+  }
+  return "other";
+}
+
+// 一覧（名前順に並べ，五十音の行ごとに分ける）
+app.get("/nba", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 並べ替えても詳細ページへのリンクが正しくなるように，元の番号（添字）も一緒に持つ
+  const list = nba.map((data, number) => ({ data: data, number: number }));
+  list.sort((a, b) => a.data.name.localeCompare(b.data.name, "ja"));
+  const rows = [];
+  for (const g of gojuon) {
+    const players = list.filter((p) => rowOf(p.data.name) === g.id);
+    if (players.length > 0) {
+      rows.push({ id: g.id, label: g.label, players: players });
+    }
+  }
+  const others = list.filter((p) => rowOf(p.data.name) === "other");
+  if (others.length > 0) {
+    rows.push({ id: "other", label: "その他", players: others });
+  }
+  res.render('nba', { rows: rows, total: nba.length });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
