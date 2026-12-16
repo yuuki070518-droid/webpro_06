@@ -574,6 +574,12 @@ app.get("/nba", (req, res) => {
   res.render('nba', { rows: rows, total: nba.length });
 });
 
+// Create（新規登録フォームへ）
+// ※ /nba/:number より上に書く（下だと "create" が番号として扱われる）
+app.get("/nba/create", (req, res) => {
+  res.redirect('/public/nba_new.html');
+});
+
 // Read（詳細）
 app.get("/nba/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る

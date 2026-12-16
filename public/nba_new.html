@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手の新規登録</title>
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+  <form action="/nba" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">選手名</label></td><td><input type="text" id="name" name="name" required></td></tr>
+      <tr><td><label for="birth">生年</label></td><td><input type="number" id="birth" name="birth" required>年</td></tr>
+      <tr><td><label for="team">所属チーム</label></td><td><input type="text" id="team" name="team" size="40" required></td></tr>
+      <tr><td><label for="height">身長</label></td><td><input type="number" id="height" name="height" required>cm</td></tr>
+      <tr><td><label for="weight">体重</label></td><td><input type="number" id="weight" name="weight" required>kg</td></tr>
+      <tr><td><label for="position">ポジション</label></td><td><input type="text" id="position" name="position" required></td></tr>
+      <tr><td><label for="country">国籍</label></td><td><input type="text" id="country" name="country" required></td></tr>
+      <tr><td><label for="career">NBAでの経歴<br>（1行に1チーム）</label></td><td><textarea id="career" name="career" rows="6" cols="60"></textarea></td></tr>
+      <tr><td><label for="awards">受賞歴<br>（1行に1種類）</label></td><td><textarea id="awards" name="awards" rows="10" cols="60"></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/nba">選手一覧に戻る</a></p>
+</body>
+</html>
