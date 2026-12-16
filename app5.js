@@ -574,4 +574,15 @@ app.get("/nba", (req, res) => {
   res.render('nba', { rows: rows, total: nba.length });
 });
 
+// Read（詳細）
+app.get("/nba/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = nba[number];
+  if (detail === undefined) {
+    return res.status(404).send('その選手は見つかりません <a href="/nba">選手一覧に戻る</a>');
+  }
+  res.render('nba_detail', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

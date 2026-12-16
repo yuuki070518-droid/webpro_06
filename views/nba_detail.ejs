@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>生年</td><td><%= data.birth %>年</td></tr>
+    <tr><td>所属チーム</td><td><%= data.team %></td></tr>
+    <tr><td>身長</td><td><%= data.height %>cm</td></tr>
+    <tr><td>体重</td><td><%= data.weight %>kg</td></tr>
+    <tr><td>ポジション</td><td><%= data.position %></td></tr>
+    <tr><td>国籍</td><td><%= data.country %></td></tr>
+  </table>
+
+  <h3>NBAでの経歴</h3>
+  <% if (data.career === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.career.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <h3>受賞歴</h3>
+  <% if (data.awards === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.awards.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <p>
+    <a href="/nba/edit/<%= id %>">編集</a>
+    <a href="/nba/delete/<%= id %>" onclick="return confirm('この選手を削除します。よろしいですか？');">削除</a>
+  </p>
+  <p><a href="/nba">選手一覧に戻る</a></p>
+</body>
+</html>
