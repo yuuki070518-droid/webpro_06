@@ -655,4 +655,16 @@ app.post("/nba/update/:number", (req, res) => {
   res.redirect('/nba/' + number);
 });
 
+// Delete（詳細ページの「削除」から呼ばれる）
+app.get("/nba/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number(req.params.number);
+  // 削除する番号が存在するかチェックする
+  if (!Number.isInteger(number) || number < 0 || number >= nba.length) {
+    return res.status(404).send('その選手は見つかりません <a href="/nba">選手一覧に戻る</a>');
+  }
+  nba.splice(number, 1);
+  res.redirect('/nba');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
