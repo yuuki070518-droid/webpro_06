@@ -591,4 +591,37 @@ app.get("/nba/:number", (req, res) => {
   res.render('nba_detail', { id: number, data: detail });
 });
 
+// 複数行の入力欄（textarea）の値を整える
+// 改行コードを "\n" にそろえ，空の行を取り除く
+function toLines(text) {
+  if (text === undefined) {
+    return "";
+  }
+  return text.replace(/\r\n/g, "\n").split("\n").map((s) => s.trim()).filter((s) => s !== "").join("\n");
+}
+
+// Create（登録処理）
+app.post("/nba", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は「今ある id の最大値 + 1」（削除後に length + 1 だと重複するため）
+  let id = 1;
+  for (const row of nba) {
+    if (row.id >= id) id = row.id + 1;
+  }
+  nba.push({
+    id: id,
+    name: req.body.name,
+    birth: Number(req.body.birth),
+    team: req.body.team,
+    height: Number(req.body.height),
+    weight: Number(req.body.weight),
+    position: req.body.position,
+    country: req.body.country,
+    career: toLines(req.body.career),
+    awards: toLines(req.body.awards),
+  });
+  console.log(nba[nba.length - 1]);
+  res.redirect('/nba');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
