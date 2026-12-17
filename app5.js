@@ -635,4 +635,24 @@ app.get("/nba/edit/:number", (req, res) => {
   res.render('nba_edit', { id: number, data: detail });
 });
 
+// Update（更新処理）
+app.post("/nba/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if (nba[number] === undefined) {
+    return res.status(404).send('その選手は見つかりません <a href="/nba">選手一覧に戻る</a>');
+  }
+  nba[number].name = req.body.name;
+  nba[number].birth = Number(req.body.birth);
+  nba[number].team = req.body.team;
+  nba[number].height = Number(req.body.height);
+  nba[number].weight = Number(req.body.weight);
+  nba[number].position = req.body.position;
+  nba[number].country = req.body.country;
+  nba[number].career = toLines(req.body.career);
+  nba[number].awards = toLines(req.body.awards);
+  console.log(nba[number]);
+  res.redirect('/nba/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
