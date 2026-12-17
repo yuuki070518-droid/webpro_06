@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/nba/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>選手名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>生年</td><td><input type="number" name="birth" value="<%= data.birth %>" required>年</td></tr>
+      <tr><td>所属チーム</td><td><input type="text" name="team" value="<%= data.team %>" size="40" required></td></tr>
+      <tr><td>身長</td><td><input type="number" name="height" value="<%= data.height %>" required>cm</td></tr>
+      <tr><td>体重</td><td><input type="number" name="weight" value="<%= data.weight %>" required>kg</td></tr>
+      <tr><td>ポジション</td><td><input type="text" name="position" value="<%= data.position %>" required></td></tr>
+      <tr><td>国籍</td><td><input type="text" name="country" value="<%= data.country %>" required></td></tr>
+      <tr><td>NBAでの経歴<br>（1行に1チーム）</td><td><textarea name="career" rows="6" cols="60"><%= data.career %></textarea></td></tr>
+      <tr><td>受賞歴<br>（1行に1種類）</td><td><textarea name="awards" rows="10" cols="60"><%= data.awards %></textarea></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/nba/<%= id %>">詳細に戻る</a></p>
+  <p><a href="/nba">選手一覧に戻る</a></p>
+</body>
+</html>

@@ -624,4 +624,15 @@ app.post("/nba", (req, res) => {
   res.redirect('/nba');
 });
 
+// Edit（編集フォーム）
+app.get("/nba/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = nba[number];
+  if (detail === undefined) {
+    return res.status(404).send('その選手は見つかりません <a href="/nba">選手一覧に戻る</a>');
+  }
+  res.render('nba_edit', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
