@@ -42,15 +42,15 @@
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
   - [ ] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] プログラム作成（NBA選手）
-  - [ ] データの用意 :computer:
-  - [ ] 一覧表示 :computer:
-  - [ ] 詳細表示 :computer:
-  - [ ] データ追加 :computer:
-  - [ ] データ編集 :computer:
-  - [ ] データ削除 :computer:
-  - [ ] 動作確認 :computer:
-  - [ ] GitHub に登録 :computer:
+- [x] プログラム作成（NBA選手）
+  - [x] データの用意 :computer:
+  - [x] 一覧表示 :computer:
+  - [x] 詳細表示 :computer:
+  - [x] データ追加 :computer:
+  - [x] データ編集 :computer:
+  - [x] データ削除 :computer:
+  - [x] 動作確認 :computer:
+  - [x] GitHub に登録 :computer:
 - [ ] プログラム作成（プロ野球球団）
   - [ ] データの用意 :computer:
   - [ ] 一覧表示 :computer:
