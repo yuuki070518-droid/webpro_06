@@ -851,4 +851,27 @@ let npb = [
   }
 ];
 
+// Read（一覧）
+// リーグごとに分けて，2026年の順位の順に並べる
+const leagues = [
+  { id: "central", label: "セ・リーグ" },
+  { id: "pacific", label: "パ・リーグ" },
+];
+
+app.get("/npb", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 並べ替えても元の番号（配列の添字）が分かるように，番号と組にしておく
+  const list = npb.map((data, number) => ({ data, number }));
+  list.sort((a, b) => a.data.rank - b.data.rank);
+  const groups = [];
+  for (const lg of leagues) {
+    const teams = list.filter((t) => t.data.league === lg.label);
+    if (teams.length > 0) groups.push({ id: lg.id, label: lg.label, teams });
+  }
+  // セ・パ以外のリーグ名が入力された球団は「その他」にまとめる
+  const others = list.filter((t) => !leagues.some((lg) => lg.label === t.data.league));
+  if (others.length > 0) groups.push({ id: "other", label: "その他", teams: others });
+  res.render('npb', { groups: groups, total: npb.length });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

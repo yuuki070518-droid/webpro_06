@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>プロ野球球団一覧</title>
+</head>
+<body>
+  <h2>プロ野球球団一覧（<%= total %>球団）</h2>
+  <p>
+    リーグ：
+    <% for (const g of groups) { %>
+    <a href="#<%= g.id %>"><%= g.label %></a>
+    <% } %>
+  </p>
+  <p><a href="/npb/create">追加</a></p>
+
+  <% for (const g of groups) { %>
+  <h3 id="<%= g.id %>"><%= g.label %></h3>
+  <table border="1">
+    <tr><th>2026年順位</th><th>球団名</th><th>本拠地球場</th><th>監督</th></tr>
+    <% for (const t of g.teams) { %>
+    <tr>
+      <td><%= t.data.rank %>位</td>
+      <td><a href="/npb/<%= t.number %>"><%= t.data.name %></a></td>
+      <td><%= t.data.stadium %></td>
+      <td><%= t.data.manager %></td>
+    </tr>
+    <% } %>
+  </table>
+  <p><a href="#">ページの先頭に戻る</a></p>
+  <% } %>
+
+  <p><a href="/npb/create">追加</a></p>
+</body>
+</html>
