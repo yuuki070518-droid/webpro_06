@@ -874,6 +874,12 @@ app.get("/npb", (req, res) => {
   res.render('npb', { groups: groups, total: npb.length });
 });
 
+// Create（新規登録フォームへ）
+// ※ /npb/:number より上に書く（下だと "create" が番号として扱われる）
+app.get("/npb/create", (req, res) => {
+  res.redirect('/public/npb_new.html');
+});
+
 // Read（詳細）
 app.get("/npb/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る

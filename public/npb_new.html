@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>球団の新規登録</title>
+</head>
+<body>
+  <h2>球団の新規登録</h2>
+  <form action="/npb" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">球団名</label></td><td><input type="text" id="name" name="name" size="40" required></td></tr>
+      <tr><td><label for="league">リーグ</label></td><td>
+        <select id="league" name="league">
+          <option value="セ・リーグ">セ・リーグ</option>
+          <option value="パ・リーグ">パ・リーグ</option>
+        </select>
+      </td></tr>
+      <tr><td><label for="prefecture">本拠地（都道府県）</label></td><td><input type="text" id="prefecture" name="prefecture" required></td></tr>
+      <tr><td><label for="stadium">本拠地球場</label></td><td><input type="text" id="stadium" name="stadium" size="40" required></td></tr>
+      <tr><td><label for="founded">創設年</label></td><td><input type="number" id="founded" name="founded" required>年</td></tr>
+      <tr><td><label for="owner">親会社</label></td><td><input type="text" id="owner" name="owner" size="40" required></td></tr>
+      <tr><td><label for="manager">監督（2027年）</label></td><td><input type="text" id="manager" name="manager" required></td></tr>
+      <tr><td><label for="rank">2026年の順位</label></td><td><input type="number" id="rank" name="rank" min="1" required>位</td></tr>
+      <tr><td><label for="pennants">リーグ優勝回数</label></td><td><input type="number" id="pennants" name="pennants" min="0" value="0" required>回</td></tr>
+      <tr><td><label for="champions">日本一になった年<br>（1行に1年）</label></td><td><textarea id="champions" name="champions" rows="8" cols="40"></textarea></td></tr>
+      <tr><td><label for="history">球団名の移り変わり<br>（1行に1つ）</label></td><td><textarea id="history" name="history" rows="8" cols="60"></textarea></td></tr>
+      <tr><td><label for="retired">永久欠番<br>（1行に1つ）</label></td><td><textarea id="retired" name="retired" rows="6" cols="40"></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/npb">球団一覧に戻る</a></p>
+</body>
+</html>
