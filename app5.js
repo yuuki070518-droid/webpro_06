@@ -891,4 +891,32 @@ app.get("/npb/:number", (req, res) => {
   res.render('npb_detail', { id: number, data: detail });
 });
 
+// Create（登録処理）
+// 複数行の項目は，NBA で作った toLines() で整える
+app.post("/npb", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は「今ある id の最大値 + 1」（削除後に length + 1 だと重複するため）
+  let id = 1;
+  for (const row of npb) {
+    if (row.id >= id) id = row.id + 1;
+  }
+  npb.push({
+    id: id,
+    name: req.body.name,
+    league: req.body.league,
+    prefecture: req.body.prefecture,
+    stadium: req.body.stadium,
+    founded: Number(req.body.founded),
+    owner: req.body.owner,
+    manager: req.body.manager,
+    rank: Number(req.body.rank),
+    pennants: Number(req.body.pennants),
+    champions: toLines(req.body.champions),
+    history: toLines(req.body.history),
+    retired: toLines(req.body.retired),
+  });
+  console.log(npb[npb.length - 1]);
+  res.redirect('/npb');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
