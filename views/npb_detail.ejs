@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>球団名</td><td><%= data.name %></td></tr>
+    <tr><td>リーグ</td><td><%= data.league %></td></tr>
+    <tr><td>本拠地</td><td><%= data.prefecture %></td></tr>
+    <tr><td>本拠地球場</td><td><%= data.stadium %></td></tr>
+    <tr><td>創設年</td><td><%= data.founded %>年</td></tr>
+    <tr><td>親会社</td><td><%= data.owner %></td></tr>
+    <tr><td>監督（2027年）</td><td><%= data.manager %></td></tr>
+    <tr><td>2026年の順位</td><td><%= data.rank %>位</td></tr>
+    <tr><td>リーグ優勝</td><td><%= data.pennants %>回</td></tr>
+  </table>
+
+  <h3>日本一になった年</h3>
+  <% if (data.champions === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <p><%= data.champions.split("\n").length %>回</p>
+  <ul>
+    <% for (const line of data.champions.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <h3>球団名の移り変わり</h3>
+  <% if (data.history === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.history.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <h3>永久欠番</h3>
+  <% if (data.retired === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.retired.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <p>
+    <a href="/npb/edit/<%= id %>">編集</a>
+    <a href="/npb/delete/<%= id %>" onclick="return confirm('この球団を削除します。よろしいですか？');">削除</a>
+  </p>
+  <p><a href="/npb">球団一覧に戻る</a></p>
+</body>
+</html>
