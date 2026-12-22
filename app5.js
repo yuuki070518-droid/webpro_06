@@ -930,4 +930,27 @@ app.get("/npb/edit/:number", (req, res) => {
   res.render('npb_edit', { id: number, data: detail });
 });
 
+// Update（更新処理）
+app.post("/npb/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if (npb[number] === undefined) {
+    return res.status(404).send('その球団は見つかりません <a href="/npb">球団一覧に戻る</a>');
+  }
+  npb[number].name = req.body.name;
+  npb[number].league = req.body.league;
+  npb[number].prefecture = req.body.prefecture;
+  npb[number].stadium = req.body.stadium;
+  npb[number].founded = Number(req.body.founded);
+  npb[number].owner = req.body.owner;
+  npb[number].manager = req.body.manager;
+  npb[number].rank = Number(req.body.rank);
+  npb[number].pennants = Number(req.body.pennants);
+  npb[number].champions = toLines(req.body.champions);
+  npb[number].history = toLines(req.body.history);
+  npb[number].retired = toLines(req.body.retired);
+  console.log(npb[number]);
+  res.redirect('/npb/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
