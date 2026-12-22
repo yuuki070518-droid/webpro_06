@@ -953,4 +953,16 @@ app.post("/npb/update/:number", (req, res) => {
   res.redirect('/npb/' + number);
 });
 
+// Delete（詳細ページの「削除」から呼ばれる）
+app.get("/npb/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number(req.params.number);
+  // 削除する番号が存在するかチェックする
+  if (!Number.isInteger(number) || number < 0 || number >= npb.length) {
+    return res.status(404).send('その球団は見つかりません <a href="/npb">球団一覧に戻る</a>');
+  }
+  npb.splice(number, 1);
+  res.redirect('/npb');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
