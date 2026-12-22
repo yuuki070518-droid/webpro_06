@@ -17,19 +17,19 @@
   - [x] 概要 :writing_hand:
   - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [x] データ構造 :writing_hand:
-  - [x] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] 開発者向けドキュメントの作業（プロ野球球団）
-  - [ ] データ構造の決定 :thinking:
-  - [ ] ページ構造の検討 :thinking:
-  - [ ] ページ遷移の検討 :thinking:
-  - [ ] HTTPメソッドとリソース名の決定
-  - [ ] ページ遷移図の作成 :writing_hand:
-  - [ ] ページ構造の決定
-  - [x] ドキュメントの構成の検討 :thinking:
-  - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-  - [ ] データ構造 :writing_hand:
   - [ ] リソース名ごとの機能の詳細 :writing_hand:
+- [x] 開発者向けドキュメントの作業（プロ野球球団）
+  - [x] データ構造の決定 :thinking:
+  - [x] ページ構造の検討 :thinking:
+  - [x] ページ遷移の検討 :thinking:
+  - [x] HTTPメソッドとリソース名の決定
+  - [x] ページ遷移図の作成 :writing_hand:
+  - [x] ページ構造の決定
+  - [x] ドキュメントの構成の検討 :thinking:
+  - [x] 概要 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] データ構造 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [ ] 開発者向けドキュメントの作業（モスバーガーメニュー）
   - [ ] データ構造の決定 :thinking:
   - [ ] ページ構造の検討 :thinking:
@@ -51,15 +51,15 @@
   - [x] データ削除 :computer:
   - [x] 動作確認 :computer:
   - [x] GitHub に登録 :computer:
-- [ ] プログラム作成（プロ野球球団）
-  - [ ] データの用意 :computer:
-  - [ ] 一覧表示 :computer:
-  - [ ] 詳細表示 :computer:
-  - [ ] データ追加 :computer:
-  - [ ] データ編集 :computer:
-  - [ ] データ削除 :computer:
-  - [ ] 動作確認 :computer:
-  - [ ] GitHub に登録 :computer: 
+- [x] プログラム作成（プロ野球球団）
+  - [x] データの用意 :computer:
+  - [x] 一覧表示 :computer:
+  - [x] 詳細表示 :computer:
+  - [x] データ追加 :computer:
+  - [x] データ編集 :computer:
+  - [x] データ削除 :computer:
+  - [x] 動作確認 :computer:
+  - [x] GitHub に登録 :computer: 
 - [ ] プログラム作成（モスバーガーメニュー）
   - [ ] データの用意 :computer:
   - [ ] 一覧表示 :computer:
