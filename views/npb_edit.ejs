@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/npb/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>球団名</td><td><input type="text" name="name" value="<%= data.name %>" size="40" required></td></tr>
+      <tr><td>リーグ</td><td>
+        <select name="league">
+          <option value="セ・リーグ" <%= data.league === "セ・リーグ" ? "selected" : "" %>>セ・リーグ</option>
+          <option value="パ・リーグ" <%= data.league === "パ・リーグ" ? "selected" : "" %>>パ・リーグ</option>
+        </select>
+      </td></tr>
+      <tr><td>本拠地（都道府県）</td><td><input type="text" name="prefecture" value="<%= data.prefecture %>" required></td></tr>
+      <tr><td>本拠地球場</td><td><input type="text" name="stadium" value="<%= data.stadium %>" size="40" required></td></tr>
+      <tr><td>創設年</td><td><input type="number" name="founded" value="<%= data.founded %>" required>年</td></tr>
+      <tr><td>親会社</td><td><input type="text" name="owner" value="<%= data.owner %>" size="40" required></td></tr>
+      <tr><td>監督（2027年）</td><td><input type="text" name="manager" value="<%= data.manager %>" required></td></tr>
+      <tr><td>2026年の順位</td><td><input type="number" name="rank" value="<%= data.rank %>" min="1" required>位</td></tr>
+      <tr><td>リーグ優勝回数</td><td><input type="number" name="pennants" value="<%= data.pennants %>" min="0" required>回</td></tr>
+      <tr><td>日本一になった年<br>（1行に1年）</td><td><textarea name="champions" rows="8" cols="40"><%= data.champions %></textarea></td></tr>
+      <tr><td>球団名の移り変わり<br>（1行に1つ）</td><td><textarea name="history" rows="8" cols="60"><%= data.history %></textarea></td></tr>
+      <tr><td>永久欠番<br>（1行に1つ）</td><td><textarea name="retired" rows="6" cols="40"><%= data.retired %></textarea></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/npb/<%= id %>">詳細に戻る</a></p>
+  <p><a href="/npb">球団一覧に戻る</a></p>
+</body>
+</html>

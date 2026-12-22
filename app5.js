@@ -919,4 +919,15 @@ app.post("/npb", (req, res) => {
   res.redirect('/npb');
 });
 
+// Edit（編集フォーム）
+app.get("/npb/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = npb[number];
+  if (detail === undefined) {
+    return res.status(404).send('その球団は見つかりません <a href="/npb">球団一覧に戻る</a>');
+  }
+  res.render('npb_edit', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
