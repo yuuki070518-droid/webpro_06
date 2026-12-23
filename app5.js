@@ -2102,4 +2102,21 @@ app.get("/mos/edit/:number", (req, res) => {
   res.render('mos_edit', { id: number, data: detail });
 });
 
+// Update（更新処理）
+app.post("/mos/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if (mos[number] === undefined) {
+    return res.status(404).send('その商品は見つかりません <a href="/mos">メニュー一覧に戻る</a>');
+  }
+  mos[number].name = req.body.name;
+  mos[number].category = req.body.category;
+  mos[number].price = Number(req.body.price);
+  mos[number].kcal = Number(req.body.kcal);
+  mos[number].ingredients = toLines(req.body.ingredients);
+  mos[number].allergens = toLines(req.body.allergens);
+  console.log(mos[number]);
+  res.redirect('/mos/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
