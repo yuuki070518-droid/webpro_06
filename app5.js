@@ -2023,4 +2023,33 @@ let mos = [
   }
 ];
 
+// Read（一覧）
+// カテゴリごとに分けて表示する（カテゴリ内は登録順）
+const categories = [
+  { id: "tobikiri", label: "とびきりバーガー" },
+  { id: "burger", label: "ハンバーガー" },
+  { id: "rice", label: "ライスバーガー・ホットドッグ" },
+  { id: "natsumi", label: "モスの菜摘" },
+  { id: "soy", label: "ソイパティ" },
+  { id: "side", label: "サイドメニュー" },
+  { id: "drink", label: "ドリンク" },
+  { id: "soup", label: "スープ" },
+  { id: "dessert", label: "デザート" },
+];
+
+app.get("/mos", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 分けても元の番号（配列の添字）が分かるように，番号と組にしておく
+  const list = mos.map((data, number) => ({ data, number }));
+  const groups = [];
+  for (const c of categories) {
+    const menus = list.filter((m) => m.data.category === c.label);
+    if (menus.length > 0) groups.push({ id: c.id, label: c.label, menus });
+  }
+  // 決まったカテゴリ以外のものは「その他」にまとめる
+  const others = list.filter((m) => !categories.some((c) => c.label === m.data.category));
+  if (others.length > 0) groups.push({ id: "other", label: "その他", menus: others });
+  res.render('mos', { groups: groups, total: mos.length });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

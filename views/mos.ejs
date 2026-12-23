@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>モスバーガーメニュー一覧</title>
+</head>
+<body>
+  <h2>モスバーガーメニュー一覧（<%= total %>品）</h2>
+  <p>
+    カテゴリ：
+    <% for (const g of groups) { %>
+    <a href="#<%= g.id %>"><%= g.label %></a>
+    <% } %>
+  </p>
+  <p><a href="/mos/create">追加</a></p>
+
+  <% for (const g of groups) { %>
+  <h3 id="<%= g.id %>"><%= g.label %></h3>
+  <table border="1">
+    <tr><th>ID</th><th>商品名</th><th>価格</th><th>エネルギー</th></tr>
+    <% for (const m of g.menus) { %>
+    <tr>
+      <td><%= m.data.id %></td>
+      <td><a href="/mos/<%= m.number %>"><%= m.data.name %></a></td>
+      <td><%= m.data.price %>円</td>
+      <td><%= m.data.kcal %>kcal</td>
+    </tr>
+    <% } %>
+  </table>
+  <p><a href="#">ページの先頭に戻る</a></p>
+  <% } %>
+
+  <p><a href="/mos/create">追加</a></p>
+</body>
+</html>
