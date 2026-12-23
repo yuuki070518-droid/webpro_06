@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>商品の新規登録</title>
+</head>
+<body>
+  <h2>商品の新規登録</h2>
+  <form action="/mos" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">商品名</label></td><td><input type="text" id="name" name="name" size="50" required></td></tr>
+      <tr><td><label for="category">カテゴリ</label></td><td>
+        <select id="category" name="category">
+          <option value="とびきりバーガー">とびきりバーガー</option>
+          <option value="ハンバーガー">ハンバーガー</option>
+          <option value="ライスバーガー・ホットドッグ">ライスバーガー・ホットドッグ</option>
+          <option value="モスの菜摘">モスの菜摘</option>
+          <option value="ソイパティ">ソイパティ</option>
+          <option value="サイドメニュー">サイドメニュー</option>
+          <option value="ドリンク">ドリンク</option>
+          <option value="スープ">スープ</option>
+          <option value="デザート">デザート</option>
+        </select>
+      </td></tr>
+      <tr><td><label for="price">価格（税込）</label></td><td><input type="number" id="price" name="price" min="0" required>円</td></tr>
+      <tr><td><label for="kcal">エネルギー</label></td><td><input type="number" id="kcal" name="kcal" min="0" required>kcal</td></tr>
+      <tr><td><label for="ingredients">主な具材<br>（1行に1つ）</label></td><td><textarea id="ingredients" name="ingredients" rows="6" cols="50"></textarea></td></tr>
+      <tr><td><label for="allergens">アレルギー物質<br>（1行に1つ）</label></td><td><textarea id="allergens" name="allergens" rows="8" cols="30"></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/mos">メニュー一覧に戻る</a></p>
+</body>
+</html>

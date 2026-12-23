@@ -2052,6 +2052,12 @@ app.get("/mos", (req, res) => {
   res.render('mos', { groups: groups, total: mos.length });
 });
 
+// Create（新規登録フォームへ）
+// ※ /mos/:number より上に書く（下だと "create" が番号として扱われる）
+app.get("/mos/create", (req, res) => {
+  res.redirect('/public/mos_new.html');
+});
+
 // Read（詳細）
 app.get("/mos/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
