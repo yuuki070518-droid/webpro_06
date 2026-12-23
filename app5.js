@@ -2069,4 +2069,26 @@ app.get("/mos/:number", (req, res) => {
   res.render('mos_detail', { id: number, data: detail });
 });
 
+// Create（登録処理）
+// 複数行の項目は，NBA で作った toLines() で整える
+app.post("/mos", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // id は「今ある id の最大値 + 1」（削除後に length + 1 だと重複するため）
+  let id = 1;
+  for (const row of mos) {
+    if (row.id >= id) id = row.id + 1;
+  }
+  mos.push({
+    id: id,
+    name: req.body.name,
+    category: req.body.category,
+    price: Number(req.body.price),
+    kcal: Number(req.body.kcal),
+    ingredients: toLines(req.body.ingredients),
+    allergens: toLines(req.body.allergens),
+  });
+  console.log(mos[mos.length - 1]);
+  res.redirect('/mos');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
