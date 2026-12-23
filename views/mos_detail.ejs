@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>商品名</td><td><%= data.name %></td></tr>
+    <tr><td>カテゴリ</td><td><%= data.category %></td></tr>
+    <tr><td>価格（税込）</td><td><%= data.price %>円</td></tr>
+    <tr><td>エネルギー</td><td><%= data.kcal %>kcal</td></tr>
+  </table>
+
+  <h3>主な具材</h3>
+  <% if (data.ingredients === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.ingredients.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <h3>アレルギー物質（特定原材料など28品目のうち，原材料に使っているもの）</h3>
+  <% if (data.allergens === "") { %>
+  <p>なし</p>
+  <% } else { %>
+  <ul>
+    <% for (const line of data.allergens.split("\n")) { %>
+    <li><%= line %></li>
+    <% } %>
+  </ul>
+  <% } %>
+
+  <p>
+    <a href="/mos/edit/<%= id %>">編集</a>
+    <a href="/mos/delete/<%= id %>" onclick="return confirm('この商品を削除します。よろしいですか？');">削除</a>
+  </p>
+  <p><a href="/mos">メニュー一覧に戻る</a></p>
+</body>
+</html>

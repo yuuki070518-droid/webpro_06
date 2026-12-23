@@ -2052,4 +2052,15 @@ app.get("/mos", (req, res) => {
   res.render('mos', { groups: groups, total: mos.length });
 });
 
+// Read（詳細）
+app.get("/mos/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = mos[number];
+  if (detail === undefined) {
+    return res.status(404).send('その商品は見つかりません <a href="/mos">メニュー一覧に戻る</a>');
+  }
+  res.render('mos_detail', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
