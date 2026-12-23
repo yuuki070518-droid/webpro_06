@@ -2119,4 +2119,16 @@ app.post("/mos/update/:number", (req, res) => {
   res.redirect('/mos/' + number);
 });
 
+// Delete（詳細ページの「削除」から呼ばれる）
+app.get("/mos/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number(req.params.number);
+  // 削除する番号が存在するかチェックする
+  if (!Number.isInteger(number) || number < 0 || number >= mos.length) {
+    return res.status(404).send('その商品は見つかりません <a href="/mos">メニュー一覧に戻る</a>');
+  }
+  mos.splice(number, 1);
+  res.redirect('/mos');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
