@@ -965,4 +965,1062 @@ app.get("/npb/delete/:number", (req, res) => {
   res.redirect('/npb');
 });
 
+// ===== モスバーガーメニューシステム =====
+// 出典：モスバーガー公式サイト（mos.jp）のメニューページ（2026年12月23日に確認）
+let mos = [
+  {
+    id: 1,
+    name: "とびきりチーズ 〜北海道チーズ〜",
+    category: "とびきりバーガー",
+    price: 730,
+    kcal: 478,
+    ingredients: "国産牛100％パティ\n北海道産チーズ（ゴーダ＆チェダー等）\nグリーンリーフ\nトマト\n和風バーベキューソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご\nゼラチン"
+  },
+  {
+    id: 2,
+    name: "ダブルとびきりチーズ 〜北海道チーズ〜",
+    category: "とびきりバーガー",
+    price: 1020,
+    kcal: 706,
+    ingredients: "国産牛100％パティ（2枚）\n北海道産チーズ（ゴーダ＆チェダー等）\nグリーンリーフ\nトマト\n和風バーベキューソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご\nゼラチン"
+  },
+  {
+    id: 3,
+    name: "冬の白いモスバーガー（期間限定）",
+    category: "ハンバーガー",
+    price: 590,
+    kcal: 396,
+    ingredients: "パティ\nミートソース\nホワイトソース（クリームチーズ・バター使用）",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 4,
+    name: "モスバーガー",
+    category: "ハンバーガー",
+    price: 500,
+    kcal: 372,
+    ingredients: "パティ\n特製ミートソース\nトマト\nオニオン",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 5,
+    name: "モスチーズバーガー",
+    category: "ハンバーガー",
+    price: 550,
+    kcal: 425,
+    ingredients: "パティ\n特製ミートソース\nスライスチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 6,
+    name: "スパイシーモスバーガー",
+    category: "ハンバーガー",
+    price: 550,
+    kcal: 375,
+    ingredients: "パティ\nミートソース\nハラペーニョ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 7,
+    name: "スパイシーモスチーズバーガー",
+    category: "ハンバーガー",
+    price: 600,
+    kcal: 428,
+    ingredients: "パティ\nミートソース\nハラペーニョ\nスライスチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 8,
+    name: "テリヤキバーガー",
+    category: "ハンバーガー",
+    price: 490,
+    kcal: 385,
+    ingredients: "パティ\nテリヤキソース\nレタス",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 9,
+    name: "モス野菜バーガー",
+    category: "ハンバーガー",
+    price: 500,
+    kcal: 363,
+    ingredients: "パティ\n生野菜\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 10,
+    name: "テリヤキチキンバーガー",
+    category: "ハンバーガー",
+    price: 510,
+    kcal: 303,
+    ingredients: "焼いたチキン\n甘い醤油だれ\nレタス",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉\nりんご"
+  },
+  {
+    id: 11,
+    name: "フィッシュバーガー",
+    category: "ハンバーガー",
+    price: 430,
+    kcal: 381,
+    ingredients: "白身魚のフライ\nチーズ",
+    allergens: "卵\n乳\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 12,
+    name: "ロースカツバーガー",
+    category: "ハンバーガー",
+    price: 520,
+    kcal: 410,
+    ingredients: "ロースカツ\nキャベツ",
+    allergens: "卵\n乳\n小麦\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 13,
+    name: "海老カツバーガー",
+    category: "ハンバーガー",
+    price: 510,
+    kcal: 397,
+    ingredients: "海老カツ\nタルタルソース（ハーブ入り）",
+    allergens: "卵\n乳\n小麦\nえび\n大豆\nりんご"
+  },
+  {
+    id: 14,
+    name: "チキンバーガー",
+    category: "ハンバーガー",
+    price: 450,
+    kcal: 386,
+    ingredients: "チキンフライ（鶏むね肉）\n千切りキャベツ\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 15,
+    name: "ハンバーガー",
+    category: "ハンバーガー",
+    price: 250,
+    kcal: 314,
+    ingredients: "パティ\nケチャップ\nマスタード",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 16,
+    name: "チーズバーガー",
+    category: "ハンバーガー",
+    price: 300,
+    kcal: 367,
+    ingredients: "パティ\nチーズ\nケチャップ\nマスタード",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 17,
+    name: "ダブル冬の白いモスバーガー（期間限定）",
+    category: "ハンバーガー",
+    price: 740,
+    kcal: 598,
+    ingredients: "パティ（2枚）\nミートソース\nホワイトソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 18,
+    name: "モスの匠味 黒毛和牛ダブルバーガー ～大葉の香味ソース ゆず皮添え～（数量限定）",
+    category: "ハンバーガー",
+    price: 1180,
+    kcal: 619,
+    ingredients: "黒毛和牛パティ（2枚）\n大葉の香味ソース\nゆず皮\nプレミアムバンズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 19,
+    name: "ダブルモスバーガー",
+    category: "ハンバーガー",
+    price: 650,
+    kcal: 532,
+    ingredients: "パティ（2枚）\nミートソース\n玉ねぎ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 20,
+    name: "ダブルモスチーズバーガー",
+    category: "ハンバーガー",
+    price: 700,
+    kcal: 585,
+    ingredients: "パティ（2枚）\nミートソース\nチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 21,
+    name: "スパイシーダブルモスバーガー",
+    category: "ハンバーガー",
+    price: 700,
+    kcal: 535,
+    ingredients: "パティ（2枚）\nミートソース\nハラペーニョ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 22,
+    name: "スパイシーダブルモスチーズバーガー",
+    category: "ハンバーガー",
+    price: 750,
+    kcal: 588,
+    ingredients: "パティ（2枚）\nミートソース\nハラペーニョ\nチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 23,
+    name: "ダブルテリヤキバーガー",
+    category: "ハンバーガー",
+    price: 640,
+    kcal: 560,
+    ingredients: "パティ（2枚）\nテリヤキソース\nレタス",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 24,
+    name: "ダブルモス野菜バーガー",
+    category: "ハンバーガー",
+    price: 650,
+    kcal: 511,
+    ingredients: "パティ（2枚）\n生野菜\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 25,
+    name: "ダブルハンバーガー",
+    category: "ハンバーガー",
+    price: 400,
+    kcal: 462,
+    ingredients: "パティ（2枚）\nケチャップ\nマスタード",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 26,
+    name: "ダブルチーズバーガー",
+    category: "ハンバーガー",
+    price: 450,
+    kcal: 515,
+    ingredients: "パティ（2枚）\nチーズ\nケチャップ\nマスタード",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 27,
+    name: "【時間限定】トリプルモスバーガー ＜15時から販売＞",
+    category: "ハンバーガー",
+    price: 800,
+    kcal: 680,
+    ingredients: "パティ（3枚）\nミートソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 28,
+    name: "【時間限定】トリプルモスチーズバーガー ＜15時から販売＞",
+    category: "ハンバーガー",
+    price: 850,
+    kcal: 733,
+    ingredients: "パティ（3枚）\nミートソース\nチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 29,
+    name: "モスライスバーガー海鮮かきあげ（塩だれ）",
+    category: "ライスバーガー・ホットドッグ",
+    price: 510,
+    kcal: 372,
+    ingredients: "ライスプレート\nいか・海老のかきあげ\n玉ねぎ・人参・枝豆\n塩だれ（ごま油・塩昆布）",
+    allergens: "卵\n乳\n小麦\nえび\nいか\nごま\nさば\n大豆\n鶏肉\n豚肉\nゼラチン"
+  },
+  {
+    id: 30,
+    name: "モスライスバーガー焼肉",
+    category: "ライスバーガー・ホットドッグ",
+    price: 520,
+    kcal: 353,
+    ingredients: "ライスプレート\n牛バラ肉\n醤油ベースの和風ソース",
+    allergens: "小麦\n牛肉\n大豆"
+  },
+  {
+    id: 31,
+    name: "ホットドッグ",
+    category: "ライスバーガー・ホットドッグ",
+    price: 460,
+    kcal: 358,
+    ingredients: "ソーセージ\nたまねぎ\nケチャップ\n粒マスタード",
+    allergens: "乳\n小麦\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 32,
+    name: "チリドッグ",
+    category: "ライスバーガー・ホットドッグ",
+    price: 480,
+    kcal: 373,
+    ingredients: "ソーセージ\nホットチリソース",
+    allergens: "乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 33,
+    name: "スパイシーチリドッグ",
+    category: "ライスバーガー・ホットドッグ",
+    price: 530,
+    kcal: 374,
+    ingredients: "ソーセージ\nホットチリソース\nハラペーニョ",
+    allergens: "乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 34,
+    name: "モスの菜摘（なつみ）モス野菜",
+    category: "モスの菜摘",
+    price: 550,
+    kcal: 223,
+    ingredients: "レタス（バンズの代わり）\nパティ\n生野菜\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\nりんご"
+  },
+  {
+    id: 35,
+    name: "モスの菜摘（なつみ）テリヤキチキン",
+    category: "モスの菜摘",
+    price: 560,
+    kcal: 186,
+    ingredients: "レタス（バンズの代わり）\n焼いたチキン\n甘い醤油だれ",
+    allergens: "卵\n小麦\n大豆\n鶏肉\nりんご"
+  },
+  {
+    id: 36,
+    name: "モスの菜摘（なつみ）フィッシュ",
+    category: "モスの菜摘",
+    price: 480,
+    kcal: 238,
+    ingredients: "レタス（バンズの代わり）\n白身魚のフライ\nチーズ",
+    allergens: "卵\n乳\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 37,
+    name: "モスの菜摘（なつみ）ロースカツ",
+    category: "モスの菜摘",
+    price: 570,
+    kcal: 265,
+    ingredients: "レタス（バンズの代わり）\nロースカツ\nキャベツ",
+    allergens: "卵\n乳\n小麦\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 38,
+    name: "モスの菜摘（なつみ）海老カツ",
+    category: "モスの菜摘",
+    price: 560,
+    kcal: 254,
+    ingredients: "レタス（バンズの代わり）\n海老カツ\nタルタルソース",
+    allergens: "卵\n乳\n小麦\nえび\n大豆\nりんご"
+  },
+  {
+    id: 39,
+    name: "モスの菜摘（なつみ）チキン",
+    category: "モスの菜摘",
+    price: 500,
+    kcal: 243,
+    ingredients: "レタス（バンズの代わり）\nチキンフライ\nキャベツ\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 40,
+    name: "モスの菜摘（なつみ）ソイモス野菜",
+    category: "モスの菜摘",
+    price: 600,
+    kcal: 217,
+    ingredients: "レタス（バンズの代わり）\nソイパティ\n生野菜\nオーロラソース",
+    allergens: "卵\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 41,
+    name: "米粉入りバンズのアボカドバジルバーガー",
+    category: "ソイパティ",
+    price: 650,
+    kcal: 401,
+    ingredients: "米粉入りバンズ\nソイパティ\nアボカド\nプラントベースタルタルソース（バジル）",
+    allergens: "小麦\n大豆"
+  },
+  {
+    id: 42,
+    name: "ソイモスバーガー",
+    category: "ソイパティ",
+    price: 550,
+    kcal: 366,
+    ingredients: "ソイパティ\nミートソース\nトマト\nオニオン",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 43,
+    name: "ソイテリヤキバーガー",
+    category: "ソイパティ",
+    price: 540,
+    kcal: 379,
+    ingredients: "ソイパティ\nテリヤキソース\nレタス",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n豚肉\nりんご"
+  },
+  {
+    id: 44,
+    name: "ソイモス野菜バーガー",
+    category: "ソイパティ",
+    price: 550,
+    kcal: 357,
+    ingredients: "ソイパティ\n生野菜\nオーロラソース",
+    allergens: "卵\n乳\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 45,
+    name: "ソイモスチーズバーガー",
+    category: "ソイパティ",
+    price: 600,
+    kcal: 419,
+    ingredients: "ソイパティ\nミートソース\nチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 46,
+    name: "ソイハンバーガー",
+    category: "ソイパティ",
+    price: 300,
+    kcal: 308,
+    ingredients: "ソイパティ\nケチャップ\nマスタード",
+    allergens: "乳\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 47,
+    name: "ソイチーズバーガー",
+    category: "ソイパティ",
+    price: 350,
+    kcal: 361,
+    ingredients: "ソイパティ\nチーズ\nケチャップ\nマスタード",
+    allergens: "乳\n小麦\n大豆\nりんご"
+  },
+  {
+    id: 48,
+    name: "ソイスパイシーモスバーガー",
+    category: "ソイパティ",
+    price: 600,
+    kcal: 369,
+    ingredients: "ソイパティ\nミートソース\nハラペーニョ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 49,
+    name: "ソイスパイシーモスチーズバーガー",
+    category: "ソイパティ",
+    price: 650,
+    kcal: 422,
+    ingredients: "ソイパティ\nミートソース\nハラペーニョ\nチーズ",
+    allergens: "卵\n乳\n小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 50,
+    name: "モスチキン",
+    category: "サイドメニュー",
+    price: 340,
+    kcal: 269,
+    ingredients: "鶏の胸肉（和風の下味）\nカリカリ衣",
+    allergens: "小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 51,
+    name: "フレンチフライポテト S",
+    category: "サイドメニュー",
+    price: 290,
+    kcal: 170,
+    ingredients: "太切りポテト\nパタゴニア・ソルト",
+    allergens: "大豆"
+  },
+  {
+    id: 52,
+    name: "フレンチフライポテト M",
+    category: "サイドメニュー",
+    price: 340,
+    kcal: 238,
+    ingredients: "太切りポテト\nパタゴニア・ソルト",
+    allergens: "大豆"
+  },
+  {
+    id: 53,
+    name: "フレンチフライポテト L",
+    category: "サイドメニュー",
+    price: 390,
+    kcal: 409,
+    ingredients: "太切りポテト\nパタゴニア・ソルト",
+    allergens: "大豆"
+  },
+  {
+    id: 54,
+    name: "オニポテ（フレンチフライポテト＆オニオンフライ）",
+    category: "サイドメニュー",
+    price: 340,
+    kcal: 189,
+    ingredients: "フレンチフライポテト\nオニオンフライ",
+    allergens: "小麦\n大豆"
+  },
+  {
+    id: 55,
+    name: "オニオンフライ",
+    category: "サイドメニュー",
+    price: 340,
+    kcal: 219,
+    ingredients: "オニオン\n軽い衣",
+    allergens: "小麦\n大豆"
+  },
+  {
+    id: 56,
+    name: "チキンナゲット（5コ入り）※ソース別売",
+    category: "サイドメニュー",
+    price: 370,
+    kcal: 195,
+    ingredients: "若鶏の胸肉\nスパイス",
+    allergens: "乳\n小麦\nさば\n大豆\n鶏肉"
+  },
+  {
+    id: 57,
+    name: "こだわりサラダ 和風ドレッシング＜減塩タイプ＞",
+    category: "サイドメニュー",
+    price: 370,
+    kcal: 41,
+    ingredients: "レタス\nキャベツ\nサラダほうれん草\nオニオン\n赤パプリカ\nトマト\n和風ドレッシング（減塩）",
+    allergens: "小麦\nごま\n大豆\n鶏肉\n豚肉"
+  },
+  {
+    id: 58,
+    name: "チリディップソース",
+    category: "サイドメニュー",
+    price: 100,
+    kcal: 48,
+    ingredients: "トマトソース風味のチリソース",
+    allergens: "小麦\n牛肉\n大豆\n鶏肉\n豚肉\nりんご"
+  },
+  {
+    id: 59,
+    name: "カップ ハラペーニョ",
+    category: "サイドメニュー",
+    price: 100,
+    kcal: 7,
+    ingredients: "ハラペーニョ",
+    allergens: ""
+  },
+  {
+    id: 60,
+    name: "バーベキューソース",
+    category: "サイドメニュー",
+    price: 50,
+    kcal: 24,
+    ingredients: "ケチャップ\n野菜\n果実",
+    allergens: "大豆\n鶏肉\nりんご\nゼラチン"
+  },
+  {
+    id: 61,
+    name: "マスタードソース",
+    category: "サイドメニュー",
+    price: 50,
+    kcal: 101,
+    ingredients: "マヨネーズ\nマスタード",
+    allergens: "卵\n大豆\nりんご"
+  },
+  {
+    id: 62,
+    name: "和風ドレッシング＜減塩タイプ＞",
+    category: "サイドメニュー",
+    price: 50,
+    kcal: 22,
+    ingredients: "和風ドレッシング（塩分25％カット）",
+    allergens: "小麦\nごま\n大豆\n鶏肉\n豚肉"
+  },
+  {
+    id: 63,
+    name: "モスチキンパック 5本入り",
+    category: "サイドメニュー",
+    price: 1600,
+    kcal: 1345,
+    ingredients: "モスチキン（5本）",
+    allergens: "小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 64,
+    name: "バラエティパックA",
+    category: "サイドメニュー",
+    price: 1380,
+    kcal: 1256,
+    ingredients: "フレンチフライポテトL（2コ分）\nオニオンフライ（2コ分）",
+    allergens: "小麦\n大豆"
+  },
+  {
+    id: 65,
+    name: "バラエティパックB",
+    category: "サイドメニュー",
+    price: 1850,
+    kcal: 1427,
+    ingredients: "フレンチフライポテトL（2コ分）\nオニオンフライ（1コ分）\nチキンナゲット5コ入り（2コ分）\nナゲットソース（2コ）",
+    allergens: "乳\n小麦\nさば\n大豆\n鶏肉"
+  },
+  {
+    id: 66,
+    name: "【金曜日限定】オニオンフライデーパック",
+    category: "サイドメニュー",
+    price: 1600,
+    kcal: 1096,
+    ingredients: "オニオンフライ",
+    allergens: "小麦\n大豆"
+  },
+  {
+    id: 67,
+    name: "【テイクアウト限定】＜冷凍＞香る醤油のローストチキン 〜鹿児島県産 若鶏〜",
+    category: "サイドメニュー",
+    price: 690,
+    kcal: 208,
+    ingredients: "鹿児島県産 骨付きモモ肉\n醤油と味噌\n国産レモン果汁\n山椒\nジンジャー",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 68,
+    name: "冷凍モスチキン 5本入り",
+    category: "サイドメニュー",
+    price: 1600,
+    kcal: 315,
+    ingredients: "モスチキン（揚げる前・5本）",
+    allergens: "小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 69,
+    name: "まぜるシェイク ティラミス（期間限定） S",
+    category: "ドリンク",
+    price: 410,
+    kcal: 262,
+    ingredients: "バニラシェイク\nマスカルポーネ＆クリームチーズのソース\nココアパウダー",
+    allergens: "卵\n乳"
+  },
+  {
+    id: 70,
+    name: "まぜるシェイク ティラミス（期間限定） M",
+    category: "ドリンク",
+    price: 470,
+    kcal: 399,
+    ingredients: "バニラシェイク\nマスカルポーネ＆クリームチーズのソース\nココアパウダー",
+    allergens: "卵\n乳"
+  },
+  {
+    id: 71,
+    name: "柚子(ゆず)とはっさくのジンジャーエール（期間限定） S",
+    category: "ドリンク",
+    price: 330,
+    kcal: 95,
+    ingredients: "高知県産柚子と広島県産はっさくのシロップ\nジンジャーエール\nレモン",
+    allergens: ""
+  },
+  {
+    id: 72,
+    name: "柚子(ゆず)とはっさくのジンジャーエール（期間限定） M",
+    category: "ドリンク",
+    price: 390,
+    kcal: 141,
+    ingredients: "高知県産柚子と広島県産はっさくのシロップ\nジンジャーエール\nレモン",
+    allergens: ""
+  },
+  {
+    id: 73,
+    name: "柚子(ゆず)とはっさくのジンジャーエール（期間限定） L",
+    category: "ドリンク",
+    price: 440,
+    kcal: 215,
+    ingredients: "高知県産柚子と広島県産はっさくのシロップ\nジンジャーエール\nレモン",
+    allergens: ""
+  },
+  {
+    id: 74,
+    name: "カフェインレスコーヒー（店舗限定）",
+    category: "ドリンク",
+    price: 410,
+    kcal: 8,
+    ingredients: "カフェインレスコーヒー",
+    allergens: ""
+  },
+  {
+    id: 75,
+    name: "ブレンドコーヒー",
+    category: "ドリンク",
+    price: 320,
+    kcal: 5,
+    ingredients: "コーヒー",
+    allergens: ""
+  },
+  {
+    id: 76,
+    name: "紅茶 キャンディ茶葉（レモン／ミルク）",
+    category: "ドリンク",
+    price: 320,
+    kcal: 2,
+    ingredients: "スリランカ産キャンディ茶葉",
+    allergens: ""
+  },
+  {
+    id: 77,
+    name: "カフェラテ",
+    category: "ドリンク",
+    price: 380,
+    kcal: 66,
+    ingredients: "エスプレッソ\nミルクフォーム",
+    allergens: "乳"
+  },
+  {
+    id: 78,
+    name: "アイスコーヒー S",
+    category: "ドリンク",
+    price: 300,
+    kcal: 10,
+    ingredients: "コーヒー",
+    allergens: ""
+  },
+  {
+    id: 79,
+    name: "アイスコーヒー M",
+    category: "ドリンク",
+    price: 360,
+    kcal: 15,
+    ingredients: "コーヒー",
+    allergens: ""
+  },
+  {
+    id: 80,
+    name: "アイスコーヒー L",
+    category: "ドリンク",
+    price: 410,
+    kcal: 24,
+    ingredients: "コーヒー",
+    allergens: ""
+  },
+  {
+    id: 81,
+    name: "アイスティー キャンディ茶葉（レモン／ミルク） S",
+    category: "ドリンク",
+    price: 300,
+    kcal: 2,
+    ingredients: "スリランカ産キャンディ茶葉",
+    allergens: ""
+  },
+  {
+    id: 82,
+    name: "アイスティー キャンディ茶葉（レモン／ミルク） M",
+    category: "ドリンク",
+    price: 360,
+    kcal: 2,
+    ingredients: "スリランカ産キャンディ茶葉",
+    allergens: ""
+  },
+  {
+    id: 83,
+    name: "アイスティー キャンディ茶葉（レモン／ミルク） L",
+    category: "ドリンク",
+    price: 410,
+    kcal: 4,
+    ingredients: "スリランカ産キャンディ茶葉",
+    allergens: ""
+  },
+  {
+    id: 84,
+    name: "オレンジブレンド100 S",
+    category: "ドリンク",
+    price: 330,
+    kcal: 92,
+    ingredients: "オレンジ果汁\nマンダリンオレンジ果汁\nうんしゅうみかん果汁",
+    allergens: "オレンジ"
+  },
+  {
+    id: 85,
+    name: "オレンジブレンド100 M",
+    category: "ドリンク",
+    price: 390,
+    kcal: 136,
+    ingredients: "オレンジ果汁\nマンダリンオレンジ果汁\nうんしゅうみかん果汁",
+    allergens: "オレンジ"
+  },
+  {
+    id: 86,
+    name: "オレンジブレンド100 L",
+    category: "ドリンク",
+    price: 440,
+    kcal: 208,
+    ingredients: "オレンジ果汁\nマンダリンオレンジ果汁\nうんしゅうみかん果汁",
+    allergens: "オレンジ"
+  },
+  {
+    id: 87,
+    name: "ペプシコーラ S",
+    category: "ドリンク",
+    price: 230,
+    kcal: 87,
+    ingredients: "コーラ",
+    allergens: ""
+  },
+  {
+    id: 88,
+    name: "ペプシコーラ M",
+    category: "ドリンク",
+    price: 290,
+    kcal: 129,
+    ingredients: "コーラ",
+    allergens: ""
+  },
+  {
+    id: 89,
+    name: "ペプシコーラ L",
+    category: "ドリンク",
+    price: 340,
+    kcal: 198,
+    ingredients: "コーラ",
+    allergens: ""
+  },
+  {
+    id: 90,
+    name: "クラフトジンジャーエール S",
+    category: "ドリンク",
+    price: 230,
+    kcal: 65,
+    ingredients: "生姜",
+    allergens: ""
+  },
+  {
+    id: 91,
+    name: "クラフトジンジャーエール M",
+    category: "ドリンク",
+    price: 290,
+    kcal: 81,
+    ingredients: "生姜",
+    allergens: ""
+  },
+  {
+    id: 92,
+    name: "クラフトジンジャーエール L",
+    category: "ドリンク",
+    price: 340,
+    kcal: 125,
+    ingredients: "生姜",
+    allergens: ""
+  },
+  {
+    id: 93,
+    name: "メロンソーダ（無果汁） S",
+    category: "ドリンク",
+    price: 230,
+    kcal: 87,
+    ingredients: "メロン風味の炭酸",
+    allergens: ""
+  },
+  {
+    id: 94,
+    name: "メロンソーダ（無果汁） M",
+    category: "ドリンク",
+    price: 290,
+    kcal: 129,
+    ingredients: "メロン風味の炭酸",
+    allergens: ""
+  },
+  {
+    id: 95,
+    name: "メロンソーダ（無果汁） L",
+    category: "ドリンク",
+    price: 340,
+    kcal: 198,
+    ingredients: "メロン風味の炭酸",
+    allergens: ""
+  },
+  {
+    id: 96,
+    name: "アイスウーロン茶 S",
+    category: "ドリンク",
+    price: 230,
+    kcal: 2,
+    ingredients: "ウーロン茶",
+    allergens: ""
+  },
+  {
+    id: 97,
+    name: "アイスウーロン茶 M",
+    category: "ドリンク",
+    price: 290,
+    kcal: 2,
+    ingredients: "ウーロン茶",
+    allergens: ""
+  },
+  {
+    id: 98,
+    name: "アイスウーロン茶 L",
+    category: "ドリンク",
+    price: 340,
+    kcal: 3,
+    ingredients: "ウーロン茶",
+    allergens: ""
+  },
+  {
+    id: 99,
+    name: "アイスカフェラテ S",
+    category: "ドリンク",
+    price: 360,
+    kcal: 63,
+    ingredients: "エスプレッソ\nミルク",
+    allergens: "乳"
+  },
+  {
+    id: 100,
+    name: "アイスカフェラテ M",
+    category: "ドリンク",
+    price: 420,
+    kcal: 100,
+    ingredients: "エスプレッソ\nミルク",
+    allergens: "乳"
+  },
+  {
+    id: 101,
+    name: "モスシェイク バニラ S",
+    category: "ドリンク",
+    price: 320,
+    kcal: 201,
+    ingredients: "バニラ風味のシェイク",
+    allergens: "乳"
+  },
+  {
+    id: 102,
+    name: "モスシェイク バニラ M",
+    category: "ドリンク",
+    price: 380,
+    kcal: 321,
+    ingredients: "バニラ風味のシェイク",
+    allergens: "乳"
+  },
+  {
+    id: 103,
+    name: "モスシェイク コーヒー S",
+    category: "ドリンク",
+    price: 320,
+    kcal: 183,
+    ingredients: "コーヒー風味のシェイク",
+    allergens: "乳"
+  },
+  {
+    id: 104,
+    name: "モスシェイク コーヒー M",
+    category: "ドリンク",
+    price: 380,
+    kcal: 293,
+    ingredients: "コーヒー風味のシェイク",
+    allergens: "乳"
+  },
+  {
+    id: 105,
+    name: "まぜるシェイク 出雲(いずも)の抹茶 S",
+    category: "ドリンク",
+    price: 410,
+    kcal: 218,
+    ingredients: "バニラシェイク\n島根県出雲市産の抹茶ソース",
+    allergens: "乳"
+  },
+  {
+    id: 106,
+    name: "まぜるシェイク 出雲(いずも)の抹茶 M",
+    category: "ドリンク",
+    price: 470,
+    kcal: 339,
+    ingredients: "バニラシェイク\n島根県出雲市産の抹茶ソース",
+    allergens: "乳"
+  },
+  {
+    id: 107,
+    name: "りんごジュース（125ml紙パック）",
+    category: "ドリンク",
+    price: 100,
+    kcal: 60,
+    ingredients: "りんご果汁",
+    allergens: "りんご"
+  },
+  {
+    id: 108,
+    name: "ブロッコリーと赤インゲン豆のトマトポタージュ（期間限定）",
+    category: "スープ",
+    price: 380,
+    kcal: 110,
+    ingredients: "たまねぎ\nセロリ\nにんじん\nブロッコリーの茎\nトマトペースト\n赤インゲン豆\nミルク",
+    allergens: "乳\n小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 109,
+    name: "コーンスープ 北海道産コーン使用",
+    category: "スープ",
+    price: 380,
+    kcal: 128,
+    ingredients: "北海道産トウモロコシ\n玉ねぎ",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉"
+  },
+  {
+    id: 110,
+    name: "クラムチャウダー",
+    category: "スープ",
+    price: 380,
+    kcal: 119,
+    ingredients: "あさり\nベーコン\n玉ねぎ\nじゃがいも\nミルクベースのスープ",
+    allergens: "卵\n乳\n小麦\n大豆\n鶏肉\n豚肉"
+  },
+  {
+    id: 111,
+    name: "【イートイン限定】バスクチーズケーキ（期間限定）",
+    category: "デザート",
+    price: 350,
+    kcal: 231,
+    ingredients: "オーストラリア産クリームチーズ\n生クリーム\nレモン果汁",
+    allergens: "卵\n乳\n小麦\n大豆"
+  },
+  {
+    id: 112,
+    name: "【テイクアウト限定】＜冷凍＞ バスクチーズケーキ（期間限定）",
+    category: "デザート",
+    price: 350,
+    kcal: 231,
+    ingredients: "オーストラリア産クリームチーズ\n生クリーム\nレモン果汁",
+    allergens: "卵\n乳\n小麦\n大豆"
+  },
+  {
+    id: 113,
+    name: "おしるこ（粒あん）（期間限定）",
+    category: "デザート",
+    price: 440,
+    kcal: 253,
+    ingredients: "北海道十勝産小豆\n丸餅（北海道産もち米）",
+    allergens: ""
+  },
+  {
+    id: 114,
+    name: "アイスドルチェ カップ ショコラ風ムースケーキ",
+    category: "デザート",
+    price: 410,
+    kcal: 199,
+    ingredients: "ココアスポンジ（おからパウダー入り）\n豆乳クリームのチョコ風味ムース\n豆乳ホイップクリーム\nいちごのコンポート",
+    allergens: "大豆"
+  },
+  {
+    id: 115,
+    name: "【イートイン限定】シングル ふんわりスフレパンケーキ＜メープルシロップ＞",
+    category: "デザート",
+    price: 520,
+    kcal: 333,
+    ingredients: "スフレパンケーキ\nバター\nメープルシロップ",
+    allergens: "卵\n乳\n小麦\n大豆"
+  },
+  {
+    id: 116,
+    name: "【イートイン限定】ダブル ふんわりスフレパンケーキ＜メープルシロップ＞",
+    category: "デザート",
+    price: 920,
+    kcal: 639,
+    ingredients: "スフレパンケーキ（2枚）\nバター\nメープルシロップ",
+    allergens: "卵\n乳\n小麦\n大豆"
+  },
+  {
+    id: 117,
+    name: "【テイクアウト限定】＜冷凍＞ ふんわりスフレパンケーキ",
+    category: "デザート",
+    price: 480,
+    kcal: 293,
+    ingredients: "スフレパンケーキ\nバター",
+    allergens: "卵\n乳\n小麦\n大豆"
+  }
+];
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
