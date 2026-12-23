@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/mos/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>商品名</td><td><input type="text" name="name" value="<%= data.name %>" size="50" required></td></tr>
+      <tr><td>カテゴリ</td><td>
+        <select name="category">
+          <option value="とびきりバーガー" <%= data.category === "とびきりバーガー" ? "selected" : "" %>>とびきりバーガー</option>
+          <option value="ハンバーガー" <%= data.category === "ハンバーガー" ? "selected" : "" %>>ハンバーガー</option>
+          <option value="ライスバーガー・ホットドッグ" <%= data.category === "ライスバーガー・ホットドッグ" ? "selected" : "" %>>ライスバーガー・ホットドッグ</option>
+          <option value="モスの菜摘" <%= data.category === "モスの菜摘" ? "selected" : "" %>>モスの菜摘</option>
+          <option value="ソイパティ" <%= data.category === "ソイパティ" ? "selected" : "" %>>ソイパティ</option>
+          <option value="サイドメニュー" <%= data.category === "サイドメニュー" ? "selected" : "" %>>サイドメニュー</option>
+          <option value="ドリンク" <%= data.category === "ドリンク" ? "selected" : "" %>>ドリンク</option>
+          <option value="スープ" <%= data.category === "スープ" ? "selected" : "" %>>スープ</option>
+          <option value="デザート" <%= data.category === "デザート" ? "selected" : "" %>>デザート</option>
+        </select>
+      </td></tr>
+      <tr><td>価格（税込）</td><td><input type="number" name="price" value="<%= data.price %>" min="0" required>円</td></tr>
+      <tr><td>エネルギー</td><td><input type="number" name="kcal" value="<%= data.kcal %>" min="0" required>kcal</td></tr>
+      <tr><td>主な具材<br>（1行に1つ）</td><td><textarea name="ingredients" rows="6" cols="50"><%= data.ingredients %></textarea></td></tr>
+      <tr><td>アレルギー物質<br>（1行に1つ）</td><td><textarea name="allergens" rows="8" cols="30"><%= data.allergens %></textarea></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/mos/<%= id %>">詳細に戻る</a></p>
+  <p><a href="/mos">メニュー一覧に戻る</a></p>
+</body>
+</html>

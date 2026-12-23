@@ -2091,4 +2091,15 @@ app.post("/mos", (req, res) => {
   res.redirect('/mos');
 });
 
+// Edit（編集フォーム）
+app.get("/mos/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = mos[number];
+  if (detail === undefined) {
+    return res.status(404).send('その商品は見つかりません <a href="/mos">メニュー一覧に戻る</a>');
+  }
+  res.render('mos_edit', { id: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
