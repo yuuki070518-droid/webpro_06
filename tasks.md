@@ -17,7 +17,7 @@
   - [x] 概要 :writing_hand:
   - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [x] データ構造 :writing_hand:
-  - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [x] 開発者向けドキュメントの作業（プロ野球球団）
   - [x] データ構造の決定 :thinking:
   - [x] ページ構造の検討 :thinking:
@@ -30,18 +30,18 @@
   - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [x] データ構造 :writing_hand:
   - [x] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] 開発者向けドキュメントの作業（モスバーガーメニュー）
-  - [ ] データ構造の決定 :thinking:
-  - [ ] ページ構造の検討 :thinking:
-  - [ ] ページ遷移の検討 :thinking:
-  - [ ] HTTPメソッドとリソース名の決定
-  - [ ] ページ遷移図の作成 :writing_hand:
-  - [ ] ページ構造の決定
+- [x] 開発者向けドキュメントの作業（モスバーガーメニュー）
+  - [x] データ構造の決定 :thinking:
+  - [x] ページ構造の検討 :thinking:
+  - [x] ページ遷移の検討 :thinking:
+  - [x] HTTPメソッドとリソース名の決定
+  - [x] ページ遷移図の作成 :writing_hand:
+  - [x] ページ構造の決定
   - [x] ドキュメントの構成の検討 :thinking:
-  - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-  - [ ] データ構造 :writing_hand:
-  - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [x] 概要 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] データ構造 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [x] プログラム作成（NBA選手）
   - [x] データの用意 :computer:
   - [x] 一覧表示 :computer:
@@ -60,38 +60,38 @@
   - [x] データ削除 :computer:
   - [x] 動作確認 :computer:
   - [x] GitHub に登録 :computer: 
-- [ ] プログラム作成（モスバーガーメニュー）
-  - [ ] データの用意 :computer:
-  - [ ] 一覧表示 :computer:
-  - [ ] 詳細表示 :computer:
-  - [ ] データ追加 :computer:
-  - [ ] データ編集 :computer:
-  - [ ] データ削除 :computer:
-  - [ ] 動作確認 :computer:
-  - [ ] GitHub に登録 :computer:
-- [ ] 管理者向けドキュメントの構成
-  - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
-  - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
-- [ ] 利用者向けドキュメントの作業
-  - [ ] 構成の検討 :thinking:
-  - [ ] スクリーンショットの保存と整理 :computer:
-  - [ ] 概要 :writing_hand:
-  - [ ] 使用できる機能 :writing_hand:
-  - [ ] 起動画面 :writing_hand:
-  - [ ] 一覧表示 :writing_hand:
-  - [ ] 詳細表示 :writing_hand:
-  - [ ] データ追加 :writing_hand:
-  - [ ] データ削除 :writing_hand:
-  - [ ] データ編集 :writing_hand:
-- [ ] 提出前チェック
-  - [ ] JSファイルの先頭に "use strict"; を付けた
-  - [ ] 3システムのリソース名が統一されている
-  - [ ] 3システムのページ遷移が統一されている
-  - [ ] 統一できないところは理由を仕様書に書いた
-  - [ ] 授業で説明していない技術の概要と採用理由を書いた
-  - [ ] レポートに GitHub の URL を書いた
+- [x] プログラム作成（モスバーガーメニュー）
+  - [x] データの用意 :computer:
+  - [x] 一覧表示 :computer:
+  - [x] 詳細表示 :computer:
+  - [x] データ追加 :computer:
+  - [x] データ編集 :computer:
+  - [x] データ削除 :computer:
+  - [x] 動作確認 :computer:
+  - [x] GitHub に登録 :computer:
+- [x] 管理者向けドキュメントの構成
+  - [x] インストールから起動までの手順確認 :computer:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法 :writing_hand:
+  - [x] 起動できない場合 :writing_hand:
+  - [x] 終了方法 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
+- [x] 利用者向けドキュメントの作業
+  - [x] 構成の検討 :thinking:
+  - [ ] スクリーンショットの保存と整理 :computer:（時間があれば）
+  - [x] 概要 :writing_hand:
+  - [x] 使用できる機能 :writing_hand:
+  - [x] 起動画面 :writing_hand:
+  - [x] 一覧表示 :writing_hand:
+  - [x] 詳細表示 :writing_hand:
+  - [x] データ追加 :writing_hand:
+  - [x] データ削除 :writing_hand:
+  - [x] データ編集 :writing_hand:
+- [x] 提出前チェック
+  - [x] JSファイルの先頭に "use strict"; を付けた
+  - [x] 3システムのリソース名が統一されている
+  - [x] 3システムのページ遷移が統一されている
+  - [x] 統一できないところは理由を仕様書に書いた
+  - [x] 授業で説明していない技術の概要と採用理由を書いた
+  - [x] レポートに GitHub の URL を書いた
 - [ ] 提出 :tada:
